@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #faf7f0;
+  --bg-card: #ffffff;
+  --ink: #222624;
+  --ink-muted: #5a635e;
+  --zhusen-green: #1e6b52;
+  --hakka-terracotta: #c86d3b;
+  --wennei-blue: #1a6e8e;
+  --sunset-gold: #e69f38;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-serif-title {
+  font-family: "Noto Serif TC", "PMingLiU", serif;
+}
+
+/* 銀造健康：樂齡大字高對比友善模式 */
+html.senior-mode {
+  font-size: 118%;
+}
+
+html.senior-mode body {
+  background-color: #fffdf7;
+  color: #111513;
+}
+
+html.senior-mode p,
+html.senior-mode li,
+html.senior-mode button {
+  letter-spacing: 0.02em;
+}
+
+/* 繪本動態地圖微動畫 */
+@keyframes riverFlow {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-river-flow {
+  stroke-dasharray: 14 16;
+  animation: riverFlow 4.5s linear infinite;
+}
+
+@keyframes routeDash {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route-dash {
+  stroke-dasharray: 8 10;
+  animation: routeDash 3.2s linear infinite;
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes butterflyFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate(8px, -10px) rotate(6deg);
+  }
+  50% {
+    transform: translate(16px, -3px) rotate(-5deg);
+  }
+  75% {
+    transform: translate(6px, 5px) rotate(5deg);
+  }
+}
+
+.animate-butterfly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: butterflyFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes crabWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-18deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-crab-wave {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: crabWave 1.9s ease-in-out infinite;
+}
+
+@keyframes softBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-soft-bob {
+  animation: softBob 3.6s ease-in-out infinite;
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    height: 6px;
+  }
+  50% {
+    height: 20px;
+  }
+}
+
+.animate-eq-1 {
+  animation: eqBar 0.7s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eqBar 0.9s ease-in-out 0.15s infinite;
+}
+.animate-eq-3 {
+  animation: eqBar 0.65s ease-in-out 0.3s infinite;
+}
+.animate-eq-4 {
+  animation: eqBar 0.85s ease-in-out 0.1s infinite;
+}
+
+/* 列印評量表專用樣式 */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}
